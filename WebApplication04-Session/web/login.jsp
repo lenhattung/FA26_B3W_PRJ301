@@ -1,0 +1,47 @@
+<%-- 
+    Document   : index
+    Created on : Aug 11, 2026, 7:15:15 AM
+    Author     : Le Nhat Tung
+--%>
+
+<%@page import="model.UserDTO"%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+    <%
+        Object userObject = session.getAttribute("loggedUser");
+        UserDTO user = (userObject != null) ? (UserDTO) userObject : null;
+
+        if (user != null) {
+            response.sendRedirect("welcome.jsp");
+        }
+    %>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>JSP Page</title>
+    </head>
+    <body>
+        <h4>Login page</h4>
+        <form action="LoginController" method="POST"  >
+            <table>
+                <tr>
+                    <td>Username</td>
+                    <td><input type="text" name="txtUsername" required/></td>
+                </tr>
+                <tr>
+                    <td>Password</td>
+                    <td><input type="password" name="txtPassword" required/></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><input type="submit" value="Login"/></td>
+                </tr>
+            </table>
+        </form>    
+
+
+        <span style="color: red">
+            ${errorMessage}
+        </span>
+
+    </body>
+</html>
